@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MobileCare - Doorstep Mobile Service</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f4f6fb;
+}
+
+/* NAVBAR */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+background:white;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+position:sticky;
+top:0;
+}
+
+.logo{
+font-size:24px;
+font-weight:600;
+color:#1976d2;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav ul li a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* HERO */
+
+.hero{
+height:90vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 8%;
+background:linear-gradient(120deg,#1976d2,#00c6ff);
+color:white;
+}
+
+.hero-text{
+max-width:500px;
+}
+
+.hero-text h1{
+font-size:46px;
+margin-bottom:20px;
+}
+
+.hero-text p{
+margin-bottom:25px;
+}
+
+.hero button{
+padding:14px 30px;
+border:none;
+border-radius:30px;
+background:white;
+color:#1976d2;
+font-size:16px;
+cursor:pointer;
+}
+
+.hero img{
+width:420px;
+}
+
+/* SERVICES */
+
+.services{
+padding:80px 8%;
+text-align:center;
+}
+
+.services h2{
+font-size:34px;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+/* BOOK FORM */
+
+.form-container{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+justify-content:center;
+align-items:center;
+}
+
+.form-box{
+background:white;
+padding:30px;
+border-radius:10px;
+width:320px;
+}
+
+.form-box input{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+
+.form-box button{
+width:100%;
+padding:10px;
+background:#1976d2;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+.close{
+float:right;
+cursor:pointer;
+font-size:18px;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+padding:60px;
+}
+
+.contact button{
+margin:10px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+cursor:pointer;
+}
+
+.call{
+background:#28a745;
+color:white;
+}
+
+.whatsapp{
+background:#25D366;
+color:white;
+}
+
+/* FOOTER */
+
+footer{
+background:#111;
+color:#aaa;
+text-align:center;
+padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">MobileCare</div>
+
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+
+
+<section class="hero" id="home">
+
+<div class="hero-text">
+
+<h1>Mobile Repair At Your Doorstep</h1>
+
+<p>Book professional mobile repair service at home.</p>
+
+<button onclick="openForm()">Book Home Service</button>
+
+</div>
+
+<img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+
+</section>
+
+
+
+<section class="services" id="services">
+
+<h2>Our Services</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Screen Replacement</h3>
+<p>Quick screen repair at your home.</p>
+</div>
+
+<div class="card">
+<h3>Battery Replacement</h3>
+<p>Genuine battery replacement.</p>
+</div>
+
+<div class="card">
+<h3>Software Repair</h3>
+<p>Fix hanging and update software.</p>
+</div>
+
+<div class="card">
+<h3>Accessories Delivery</h3>
+<p>Chargers and earphones delivered.</p>
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<button class="call" onclick="callNow()">Call Now</button>
+
+<button class="whatsapp" onclick="whatsapp()">WhatsApp</button>
+
+</section>
+
+
+
+<footer>
+
+<p>© 2026 MobileCare Doorstep Services</p>
+<p>Mobile Repair Services number: +91 97002 77755</p>
+</footer>
+
+
+
+<!-- BOOKING FORM -->
+
+<div class="form-container" id="form">
+
+<div class="form-box">
+
+<span class="close" onclick="closeForm()">X</span>
+
+<h3>Book Service</h3>
+
+<input type="text" placeholder="Your Name">
+
+<input type="text" placeholder="Phone Number">
+
+<input type="text" placeholder="Mobile Problem">
+
+<button>Submit</button>
+
+</div>
+
+</div>
+
+
+
+<script>
+
+function openForm(){
+document.getElementById("form").style.display="flex";
+}
+
+function closeForm(){
+document.getElementById("form").style.display="none";
+}
+
+function callNow(){
+window.location.href="tel:+919700277755";
+}
+
+function whatsapp(){
+window.open("https://wa.me/919700277755");
+}
+
+</script>
+
+</body>
+</html>
